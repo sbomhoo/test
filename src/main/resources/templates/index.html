@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>13F Radar</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="13F Radar 홈">
+        <span class="brand-mark">13F</span>
+        <span>Radar</span>
+      </a>
+      <nav aria-label="주요 메뉴">
+        <a href="#investors">투자자</a>
+        <a href="#holdings">보유 종목</a>
+        <a href="#changes">변화</a>
+      </nav>
+    </header>
+
+    <section class="market-ticker" aria-label="주요 시장 지수">
+      <div id="marketTickerTrack" class="ticker-track">
+        <div class="ticker-group">
+          <span><strong>Market</strong><small>데이터를 불러오는 중입니다.</small></span>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section class="workspace" aria-labelledby="page-title">
+        <div class="workspace-copy">
+          <p class="eyebrow">SEC 13F 공시 기반 투자 현황</p>
+          <h1 id="page-title">투자자가<br />어떤 종목을<br />담았는지<br />추적하세요</h1>
+          <p>
+            기관별 핵심 보유 종목, 비중, 직전 분기 대비 변화, 신규 편입 종목을
+            검색과 필터로 빠르게 확인할 수 있습니다.
+          </p>
+        </div>
+
+        <form class="search-panel" role="search" aria-label="13F 검색">
+          <label for="searchInput">투자자 또는 종목 검색</label>
+          <div class="search-row">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="예: ARK, Berkshire, Apple, NVDA"
+              autocomplete="off"
+            />
+            <select id="sectorFilter" aria-label="섹터 필터">
+              <option value="all">전체 섹터</option>
+              <option value="Technology">Technology</option>
+              <option value="Financials">Financials</option>
+              <option value="Communication Services">Communication Services</option>
+              <option value="Consumer Defensive">Consumer Defensive</option>
+              <option value="Healthcare">Healthcare</option>
+            </select>
+          </div>
+        </form>
+
+        <img
+          class="market-image"
+          src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=1100&q=80"
+          alt="주식 차트가 표시된 모니터"
+        />
+      </section>
+
+      <div id="dashboard"></div>
+    </main>
+
+    <footer>
+      <p>
+        본 화면의 내장 데이터는 UI 시연용 샘플입니다. 실제 서비스에서는 SEC EDGAR
+        13F 원문 또는 검증된 데이터 공급원으로 갱신하세요.
+      </p>
+    </footer>
+
+    <script th:inline="javascript">
+      window.__APP_CONTEXT__ = /*[[@{/}]]*/ "/";
+    </script>
+    <script defer th:src="@{/js/app.js(v=4)}"></script>
+  </body>
+</html>

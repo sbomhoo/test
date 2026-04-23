@@ -1,0 +1,9 @@
+.gradle/
+.gradle-home/
+.idea/
+build/
+
+*.class
+*.log
+
+out/
